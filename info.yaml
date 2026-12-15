@@ -1,0 +1,52 @@
+# Tiny Tapeout project information
+project:
+  title: "NEXSIL Programmable Protocol Emulator"
+  author: "NEXSIL Semiconductors"
+  discord: ""
+  description: "A compact 6-instruction programmable protocol emulator (UART, SPI, I2C) for the Jane Street / Tiny Tapeout competition."
+  language: "Verilog"
+  clock_hz: 50000000
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "8x4"
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module: "tt_um_nexsil_proto_emu"
+
+  # List your project's source files here.
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs
+  ui[0]: "prog_en (1=Load IMEM, 0=Run)"
+  ui[1]: "prog_clk (Serial IMEM shift clock)"
+  ui[2]: "prog_data (Serial IMEM data in)"
+  ui[3]: "proto_in[0] (UART RX / SPI MISO)"
+  ui[4]: "proto_in[1]"
+  ui[5]: "proto_in[2]"
+  ui[6]: "proto_in[3]"
+  ui[7]: "proto_in[4]"
+
+  # Outputs
+  uo[0]: "proto_out[0] (UART TX)"
+  uo[1]: "proto_out[1] (SPI SCLK)"
+  uo[2]: "proto_out[2] (SPI MOSI)"
+  uo[3]: "proto_out[3] (SPI CS_N)"
+  uo[4]: "proto_out[4]"
+  uo[5]: "proto_out[5]"
+  uo[6]: "proto_out[6]"
+  uo[7]: "proto_out[7]"
+
+  # Bidirectional pins
+  uio[0]: "i2c_sda / bidir[0]"
+  uio[1]: "i2c_scl / bidir[1]"
+  uio[2]: "bidir[2]"
+  uio[3]: "bidir[3]"
+  uio[4]: "bidir[4]"
+  uio[5]: "bidir[5]"
+  uio[6]: "bidir[6]"
+  uio[7]: "bidir[7]"
+
+yaml_version: 6
