@@ -7,7 +7,7 @@ from cocotb.triggers import ClockCycles
 async def test_week1_counter(dut):
     dut._log.info("Start Week 1 Counter Sanity Test")
 
-    clock = Clock(dut.clk, 20, units="ns")  # 50 MHz
+    clock = Clock(dut.clk, 20, unit="ns")  # 50 MHz
     cocotb.start_soon(clock.start())
 
     # Reset
